@@ -109,10 +109,6 @@ class AddressBook(UserDict):
                 })
 
         return upcoming_week_birthdays
-    
-    def save_data(self, filename="addressbook.pkl"):
-        with open(filename, "wb") as f:
-            pickle.dump(self, f)
 
 def parse_input(user_input):
     if not user_input.strip():
@@ -202,6 +198,10 @@ def birthdays(args, book):
         for item in upcoming
     )
 
+def save_data(self, filename="addressbook.pkl"):
+        with open(filename, "wb") as f:
+            pickle.dump(self, f)
+
 def load_data(filename="addressbook.pkl"):
     try:
         with open(filename, "rb") as f:
@@ -223,7 +223,7 @@ def main():
                 continue
 
             if command in ["close", "exit"]:
-                book.save_data(filename)
+                save_data(book, filename)
                 print("Good bye!")
                 break
 
